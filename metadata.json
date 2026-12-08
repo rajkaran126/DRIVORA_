@@ -1,0 +1,6 @@
+{
+  "name": "Drivora",
+  "description": "Voice-first self-drive car rental application powered by NOVA intelligent assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

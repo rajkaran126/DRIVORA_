@@ -1,0 +1,253 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(val) {
+      return val is timestamp && val <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+        data.userId == request.auth.uid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+        data.defaultCity is string && data.defaultCity.size() >= 1 && data.defaultCity.size() <= 60 &&
+        data.preferredLanguage in ['English', 'Hindi', 'Kannada'] &&
+        (!('preferredCategory' in data) || (data.preferredCategory is string && data.preferredCategory.size() <= 40)) &&
+        data.verificationStatus in ['NOT_SUBMITTED', 'PENDING', 'VERIFIED', 'REJECTED'] &&
+        (!('licenseNumber' in data) || (data.licenseNumber is string && data.licenseNumber.size() <= 40)) &&
+        (!('licenseExpiry' in data) || (data.licenseExpiry is string && data.licenseExpiry.size() <= 30)) &&
+        data.onboardingCompleted is bool &&
+        data.novaVoiceReplies is bool &&
+        data.novaAutoNavigate is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidBooking(data, userId) {
+      return data.userId == userId &&
+        data.userId == request.auth.uid &&
+        data.bookingRef is string && data.bookingRef.size() >= 3 && data.bookingRef.size() <= 32 &&
+        data.vehicleId is string && data.vehicleId.size() >= 1 && data.vehicleId.size() <= 64 &&
+        data.vehicleName is string && data.vehicleName.size() >= 1 && data.vehicleName.size() <= 80 &&
+        data.vehicleBrand is string && data.vehicleBrand.size() >= 1 && data.vehicleBrand.size() <= 40 &&
+        data.vehicleCategory is string && data.vehicleCategory.size() >= 1 && data.vehicleCategory.size() <= 40 &&
+        data.bookingType in ['WITHIN_CITY', 'OUT_OF_STATION'] &&
+        data.packageType in ['HOURLY', 'DAILY', 'MULTI_DAY'] &&
+        data.tripMode in ['ROUND_TRIP', 'ONE_WAY'] &&
+        data.pickupLocation is string && data.pickupLocation.size() >= 1 && data.pickupLocation.size() <= 120 &&
+        data.returnLocation is string && data.returnLocation.size() >= 1 && data.returnLocation.size() <= 120 &&
+        (!('destinationCity' in data) || (data.destinationCity is string && data.destinationCity.size() <= 80)) &&
+        data.pickupDateLabel is string && data.pickupDateLabel.size() >= 1 && data.pickupDateLabel.size() <= 60 &&
+        data.returnDateLabel is string && data.returnDateLabel.size() >= 1 && data.returnDateLabel.size() <= 60 &&
+        data.durationHours is int && data.durationHours >= 1 && data.durationHours <= 720 &&
+        data.includedKm is int && data.includedKm >= 10 && data.includedKm <= 20000 &&
+        data.baseFarePaise is int && data.baseFarePaise >= 0 && data.baseFarePaise <= 100000000 &&
+        data.addonsPaise is int && data.addonsPaise >= 0 && data.addonsPaise <= 50000000 &&
+        data.taxPaise is int && data.taxPaise >= 0 && data.taxPaise <= 50000000 &&
+        data.depositPaise is int && data.depositPaise >= 0 && data.depositPaise <= 50000000 &&
+        data.totalPaise is int && data.totalPaise >= 0 && data.totalPaise <= 250000000 &&
+        (!('addonsSummary' in data) || (data.addonsSummary is string && data.addonsSummary.size() <= 300)) &&
+        data.paymentMethod is string && data.paymentMethod.size() >= 1 && data.paymentMethod.size() <= 40 &&
+        data.paymentStatus in ['PENDING', 'PAID_TEST', 'REFUNDED'] &&
+        data.status in ['CONFIRMED', 'ACTIVE', 'COMPLETED', 'CANCELLED'] &&
+        data.inspectionCompleted is bool &&
+        (!('inspectionNotes' in data) || (data.inspectionNotes is string && data.inspectionNotes.size() <= 500)) &&
+        data.odometerReading is int && data.odometerReading >= 0 && data.odometerReading <= 1000000 &&
+        data.fuelOrBatteryPct is int && data.fuelOrBatteryPct >= 0 && data.fuelOrBatteryPct <= 100 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWishlistItem(data, userId) {
+      return data.userId == userId &&
+        data.userId == request.auth.uid &&
+        data.vehicleId is string && data.vehicleId.size() >= 1 && data.vehicleId.size() <= 64 &&
+        data.vehicleName is string && data.vehicleName.size() >= 1 && data.vehicleName.size() <= 80 &&
+        data.dailyRatePaise is int && data.dailyRatePaise >= 0 && data.dailyRatePaise <= 100000000 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidReminder(data, userId) {
+      return data.userId == userId &&
+        data.userId == request.auth.uid &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.scheduledLabel is string && data.scheduledLabel.size() >= 1 && data.scheduledLabel.size() <= 80 &&
+        (!('relatedBookingId' in data) || (data.relatedBookingId is string && data.relatedBookingId.size() <= 64)) &&
+        data.completed is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll([
+          'userId', 'displayName', 'defaultCity', 'preferredLanguage',
+          'verificationStatus', 'onboardingCompleted', 'novaVoiceReplies',
+          'novaAutoNavigate', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'displayName', 'email', 'phone', 'defaultCity',
+          'preferredLanguage', 'preferredCategory', 'verificationStatus',
+          'licenseNumber', 'licenseExpiry', 'onboardingCompleted',
+          'novaVoiceReplies', 'novaAutoNavigate', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'phone', 'defaultCity', 'preferredLanguage',
+            'preferredCategory', 'onboardingCompleted', 'novaVoiceReplies',
+            'novaAutoNavigate', 'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'verificationStatus', 'licenseNumber', 'licenseExpiry', 'phone', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /bookings/{bookingId} {
+        allow get: if isOwner(userId) && isValidId(bookingId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(bookingId) &&
+          incoming().keys().hasAll([
+            'userId', 'bookingRef', 'vehicleId', 'vehicleName', 'vehicleBrand',
+            'vehicleCategory', 'bookingType', 'packageType', 'tripMode',
+            'pickupLocation', 'returnLocation', 'pickupDateLabel', 'returnDateLabel',
+            'durationHours', 'includedKm', 'baseFarePaise', 'addonsPaise',
+            'taxPaise', 'depositPaise', 'totalPaise', 'paymentMethod',
+            'paymentStatus', 'status', 'inspectionCompleted',
+            'odometerReading', 'fuelOrBatteryPct', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'userId', 'bookingRef', 'vehicleId', 'vehicleName', 'vehicleBrand',
+            'vehicleCategory', 'bookingType', 'packageType', 'tripMode',
+            'pickupLocation', 'returnLocation', 'destinationCity',
+            'pickupDateLabel', 'returnDateLabel', 'durationHours', 'includedKm',
+            'baseFarePaise', 'addonsPaise', 'taxPaise', 'depositPaise', 'totalPaise',
+            'addonsSummary', 'paymentMethod', 'paymentStatus', 'status',
+            'inspectionCompleted', 'inspectionNotes', 'odometerReading',
+            'fuelOrBatteryPct', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().status == 'CONFIRMED' &&
+          isValidBooking(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(bookingId) &&
+          isValidBooking(incoming(), userId) &&
+          existing().status in ['CONFIRMED', 'ACTIVE'] &&
+          incoming().userId == existing().userId &&
+          incoming().bookingRef == existing().bookingRef &&
+          incoming().vehicleId == existing().vehicleId &&
+          incoming().createdAt == existing().createdAt &&
+          (
+            // Action 1: Cancel booking
+            (
+              incoming().status == 'CANCELLED' &&
+              incoming().paymentStatus == 'REFUNDED' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paymentStatus', 'updatedAt'])
+            ) ||
+            // Action 2: Extend booking duration and fare
+            (
+              incoming().status == existing().status &&
+              incoming().durationHours > existing().durationHours &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'returnDateLabel', 'durationHours', 'includedKm',
+                'baseFarePaise', 'taxPaise', 'totalPaise', 'updatedAt'
+              ])
+            ) ||
+            // Action 3: Submit digital vehicle inspection
+            (
+              incoming().inspectionCompleted == true &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'inspectionCompleted', 'inspectionNotes', 'odometerReading',
+                'fuelOrBatteryPct', 'status', 'updatedAt'
+              ])
+            ) ||
+            // Action 4: Transition active / completed lifecycle state
+            (
+              (
+                (existing().status == 'CONFIRMED' && incoming().status == 'ACTIVE') ||
+                (existing().status == 'ACTIVE' && incoming().status == 'COMPLETED')
+              ) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            )
+          );
+
+        allow delete: if false;
+      }
+
+      match /wishlist/{vehicleId} {
+        allow get: if isOwner(userId) && isValidId(vehicleId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(vehicleId) &&
+          incoming().vehicleId == vehicleId &&
+          incoming().keys().hasAll(['userId', 'vehicleId', 'vehicleName', 'dailyRatePaise', 'createdAt']) &&
+          incoming().keys().hasOnly(['userId', 'vehicleId', 'vehicleName', 'dailyRatePaise', 'createdAt']) &&
+          isValidWishlistItem(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(vehicleId);
+      }
+
+      match /reminders/{reminderId} {
+        allow get: if isOwner(userId) && isValidId(reminderId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(reminderId) &&
+          incoming().keys().hasAll(['userId', 'title', 'scheduledLabel', 'completed', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'title', 'scheduledLabel', 'relatedBookingId', 'completed', 'createdAt', 'updatedAt']) &&
+          isValidReminder(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(reminderId) &&
+          isValidReminder(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'scheduledLabel', 'completed', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(reminderId);
+      }
+    }
+  }
+}

@@ -1,0 +1,2068 @@
+# DRIVORA
+## Intelligent Voice-First Car Rental Application
+
+Act as a principal full-stack software engineer, senior Android and iOS developer, automotive UI/UX designer, agentic AI architect, database architect, cloud engineer and cybersecurity specialist.
+
+Build a complete, commercially oriented, mobile-first self-drive car rental application named **DRIVORA**, featuring an intelligent voice-controlled automation agent named **NOVA**.
+
+DRIVORA should combine the convenience of a modern car rental platform with the intelligence and hands-free interaction capabilities of Google Assistant and Amazon Alexa.
+
+The two attached reference images are the authoritative visual specifications for the application.
+
+Reference 01 defines the onboarding and vehicle details screens, overall visual identity and original Tesla imagery.
+
+Reference 02 supersedes the original home screen and defines the final home screen layout, booking types, vehicle categories and NOVA activation button.
+
+Do not build merely a static prototype, landing page, chatbot or frontend demonstration.
+
+Build a complete integrated application with a functional backend, persistent database, authentication, booking engine, payment system, fleet management, voice-controlled automation and native Android compatibility.
+
+---
+
+# 1. STRICT DESIGN LANGUAGE
+
+Reproduce the attached reference images as closely as possible.
+
+Maintain the same premium automotive appearance, visual proportions, typography, vehicle imagery, spacing, rounded surfaces and metallic colour palette.
+
+## Colour palette
+
+- Pearl White: #E8E8EC
+- Frost White: #F8F8FA
+- Metallic Grey: #8D9BA6
+- Graphite Blue: #35434C
+- Steel Blue: #7199AA
+- Carbon Black: #171A1D
+- Muted Gold: #D8BD78
+
+Use pearl white as the primary application background.
+
+Use frost white for cards and input fields.
+
+Use graphite blue for the onboarding section, primary typography accents and selected interface elements.
+
+Use steel blue for primary booking actions, selected booking types and NOVA activation.
+
+Use muted gold only for ratings and appropriate secondary accents.
+
+## Typography
+
+Use Inter or Manrope with a premium automotive editorial appearance.
+
+Maintain:
+
+- Bold, clean headings.
+- Medium-weight section titles.
+- Readable body text.
+- Consistent font hierarchy.
+- Generous negative space.
+- Compact information presentation.
+
+## Strictly prohibited
+
+- Generic AI-generated SaaS interfaces.
+- Bright red, purple or neon colours.
+- Cartoon vehicle illustrations.
+- Random SVG vehicle placeholders.
+- Excessive gradients.
+- Glassmorphism.
+- Unnecessary borders.
+- Excessive shadows.
+- Oversized cards.
+- Desktop website navigation inside the mobile application.
+- Unnecessary promotional banners.
+- Excessive animations.
+
+The application must feel like a premium automotive product designed by an experienced human product design team.
+
+---
+
+# 2. MANDATORY IMAGE ASSET PRESERVATION
+
+The attached reference images are not merely visual inspiration.
+
+The original photorealistic silver Tesla Model 3 imagery must remain intact and be embedded within the actual application.
+
+Extract the following individual assets from the supplied references:
+
+- Tesla Model 3 onboarding image.
+- Tesla Model 3 featured home-screen image.
+- Tesla Model 3 side-profile details image.
+- Tesla Model 3 available-car thumbnail.
+
+Preserve their original:
+
+- Vehicle model.
+- Metallic silver colour.
+- Camera perspective.
+- Proportions.
+- Lighting.
+- Reflections.
+- Natural shadows.
+- Photorealistic appearance.
+
+Do not regenerate or substitute these Tesla images.
+
+Do not replace them with stock images of unrelated vehicles.
+
+Do not use temporary external image URLs.
+
+Do not use the complete UI reference screenshot as a static screen background.
+
+Recreate the application using independently functional React components and embed the extracted vehicle images within the appropriate components.
+
+## Asset directory
+
+Create the following directory structure:
+
+```text
+public/
+  assets/
+    references/
+      original-three-screen-design.png
+      updated-home-screen-design.png
+    vehicles/
+      tesla-model-3/
+        onboarding.png
+        featured.png
+        side-profile.png
+        thumbnail.png
+    categories/
+      hatchback.webp
+      sedan.webp
+      suv.webp
+      muv.webp
+      electric.webp
+      luxury.webp
+      sports.webp
+    branding/
+    icons/
+```
+
+Store all approved image assets permanently within the project.
+
+Ensure the images are bundled into the deployed application and Android APK.
+
+Use suitable licensed or authorised photorealistic images for additional vehicles and categories.
+
+Maintain original image aspect ratios using object-fit: contain.
+
+Avoid unnecessary cropping, stretching and distortion.
+
+If automatic extraction from the attached references is unavailable, request individual cropped image assets instead of silently generating replacements.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the full-stack development capabilities available in Google AI Studio.
+
+## Frontend
+
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide icons
+- Capacitor
+- Progressive Web App architecture
+
+## Backend
+
+- Node.js
+- Express or supported server-side framework
+- Firebase Admin SDK
+- Cloud Firestore
+- Firebase Authentication
+- Firebase Cloud Storage
+- Firebase Cloud Messaging
+- Cloud Functions or Google Cloud Run
+
+## Artificial intelligence
+
+- Gemini Live API
+- Gemini function calling
+- Gemini reasoning model
+- Streaming speech recognition
+- Streaming speech synthesis
+- Structured agent orchestration
+- Contextual memory management
+
+## External integrations
+
+- Razorpay
+- Google Maps
+- Google Places
+- Weather API
+- Notification scheduling services
+- Optional authorised smart-home integrations
+
+## Native Android
+
+- Kotlin
+- Capacitor native plugins
+- Android VoiceInteractionService
+- Android assistant role integration
+- Native microphone services
+- Android notification APIs
+- Android application intents
+- Quick Settings tiles
+- Native permission management
+
+Use supported platform APIs.
+
+Keep all privileged credentials and API secrets exclusively on the server.
+
+---
+
+# 4. APPLICATION STRUCTURE
+
+Create the following customer-facing screens:
+
+1. Onboarding
+2. Home
+3. Explore Cars
+4. Vehicle Details
+5. Booking Configuration
+6. Driver Verification
+7. Checkout
+8. Payment
+9. Booking Confirmation
+10. My Rentals
+11. Rental Details
+12. Vehicle Inspection
+13. Wishlist
+14. Notifications
+15. Profile
+16. Customer Support
+17. NOVA Voice Assistant
+18. Assistant Settings
+19. Login and Registration
+20. Privacy and Permissions
+
+Create a separate protected administrator portal.
+
+---
+
+# 5. ONBOARDING SCREEN
+
+Exactly reproduce the first screen of Reference 01.
+
+## Layout
+
+- Pearl-white background.
+- Bold heading positioned towards the upper-left corner.
+- Heading: Rent A Ride.
+- Supporting text: Easy, reliable and affordable car rentals.
+- Original photorealistic silver Tesla Model 3 in the central section.
+- Front three-quarter vehicle perspective.
+- Graphite-blue curved bottom section.
+- Large circular Start Booking button.
+- Thick frost-white circular outline around the button.
+
+Use an SVG path to reproduce the curved bottom section.
+
+The Tesla should remain the primary visual focus.
+
+The Start Booking button should have subtle press feedback and navigate to the home screen.
+
+Do not add unnecessary onboarding slides.
+
+Returning customers should bypass onboarding unless they choose to revisit it.
+
+---
+
+# 6. HOME SCREEN
+
+Reproduce Reference 02 as closely as possible.
+
+The home screen must follow this exact section order:
+
+1. Personalised greeting.
+2. Featured Tesla vehicle.
+3. Choose Booking Type.
+4. Select Car Type.
+5. Pickup & Return.
+6. Available Cars.
+7. Persistent bottom navigation.
+
+The home screen should be vertically scrollable with a fixed bottom navigation bar.
+
+## 6.1 Personalised greeting
+
+Display a greeting based on local time.
+
+Examples:
+
+- Good Morning, Alex.
+- Good Afternoon, Alex.
+- Good Evening, Alex.
+
+Retrieve the customer's first name from the authenticated profile.
+
+Use a neutral greeting for guest users.
+
+Include a minimal menu or profile shortcut towards the upper-right corner.
+
+## 6.2 Featured vehicle
+
+Display the original silver Tesla Model 3 image from the approved home-screen reference.
+
+Use a large edge-to-edge vehicle presentation with a clean neutral background.
+
+Support a swipeable featured vehicle carousel.
+
+Use subtle pagination indicators.
+
+Do not allow the carousel to interfere with booking selections.
+
+## 6.3 Choose Booking Type
+
+Create two equally sized selectable cards.
+
+### Within City
+
+Suitable for:
+
+- Local commuting.
+- Shopping.
+- Business meetings.
+- Airport transfers using self-drive rentals.
+- Daily transportation.
+- Short-duration rentals.
+
+Support:
+
+- Hourly rental packages.
+- Daily rental packages.
+- Configurable kilometre allowances.
+- Local pickup and return locations.
+- City-specific pricing.
+
+### Out of Station
+
+Suitable for:
+
+- Intercity travel.
+- Weekend trips.
+- Road trips.
+- Holidays.
+- Long-distance journeys.
+
+Support:
+
+- Multi-day rentals.
+- Destination selection.
+- Configurable kilometre allowances.
+- Round-trip rentals.
+- One-way rentals where supported.
+- Destination-specific eligibility.
+- Additional kilometre charges.
+
+### Card design
+
+Selected card:
+
+- Steel-blue background.
+- White text.
+- White selected-state indicator.
+- Subtle rounded corners.
+
+Unselected card:
+
+- Frost-white background.
+- Graphite-blue typography.
+- Minimal outline icon.
+- Soft rounded corners.
+
+Use a city-building icon for Within City.
+
+Use a mountain or road-trip icon for Out of Station.
+
+Changing the booking type must immediately update the booking form, pricing rules and available vehicles.
+
+## 6.4 Select Car Type
+
+Create a horizontally scrollable vehicle category selector.
+
+Categories:
+
+- All Cars
+- Hatchback
+- Sedan
+- SUV
+- MUV
+- Electric
+- Luxury
+- Sports
+
+Use realistic miniature vehicle renders instead of generic vehicle illustrations wherever suitable image assets are available.
+
+Examples:
+
+- Hatchback: Maruti Suzuki Swift.
+- Sedan: Honda City.
+- SUV: Hyundai Creta.
+- MUV: Toyota Innova Hycross.
+- Electric: Tesla Model 3.
+- Luxury: Mercedes-Benz S-Class.
+- Sports: Porsche 911.
+
+Maintain a consistent metallic silver automotive presentation.
+
+Each category must be selectable.
+
+Selecting a category must filter actual backend inventory.
+
+Electric and Luxury should be treated as vehicle attributes or overlapping categories where appropriate, rather than forcing every vehicle into only one classification.
+
+## 6.5 Pickup & Return
+
+Create a rounded frost-white booking configuration card matching the reference.
+
+### Within City mode
+
+Display:
+
+- Pickup location.
+- Current location button.
+- Pickup date.
+- Pickup time.
+- Return date.
+- Return time.
+- Hourly or daily package.
+- Optional different return location.
+
+### Out of Station mode
+
+Display:
+
+- Starting city.
+- Destination city.
+- Pickup location.
+- Pickup date and time.
+- Return date and time.
+- Estimated travel distance.
+- Round-trip or one-way option.
+- Available kilometre package.
+
+Use compact date and time pickers.
+
+Use Google Places for location suggestions when configured.
+
+Request explicit permission before accessing device location.
+
+Preserve all selected values when navigating between screens.
+
+Validate rental dates, operating hours, service areas and vehicle eligibility.
+
+## 6.6 Available Cars
+
+Display compact horizontal vehicle cards.
+
+Each card should contain:
+
+- Vehicle brand and model.
+- Daily or hourly rental rate.
+- Realistic vehicle image aligned to the right.
+- Availability status.
+- Transmission.
+- Seating capacity.
+- Favourite action where appropriate.
+
+The first featured demonstration vehicle should be the silver Tesla Model 3.
+
+Display a View All action.
+
+Only show vehicles eligible for the selected booking type, location, category and rental interval.
+
+Update results dynamically whenever booking preferences change.
+
+---
+
+# 7. BOTTOM NAVIGATION
+
+Create a persistent five-item mobile navigation bar.
+
+Items:
+
+1. Home
+2. Explore
+3. NOVA
+4. My Rentals
+5. Profile
+
+Use minimal outline icons.
+
+The central NOVA button must be a prominent circular steel-blue microphone button.
+
+Use steel blue for the active navigation item.
+
+Use graphite blue for inactive items.
+
+Include Wishlist inside Explore and Profile.
+
+Respect Android and iOS safe-area insets.
+
+All navigation controls must be independently functional.
+
+---
+
+# 8. EXPLORE CARS
+
+Create a dedicated vehicle discovery screen.
+
+Include:
+
+- Search bar.
+- Booking type selector.
+- Vehicle category selector.
+- Filter button.
+- Sorting controls.
+- Vehicle catalogue.
+- Wishlist access.
+
+## Filters
+
+- Price range.
+- Brand.
+- Model.
+- Vehicle category.
+- Fuel type.
+- Transmission.
+- Seating capacity.
+- Customer rating.
+- Pickup location.
+- Availability.
+- Within City eligibility.
+- Outstation eligibility.
+
+## Sorting
+
+- Recommended.
+- Price: Low to High.
+- Price: High to Low.
+- Highest Rated.
+- Most Popular.
+
+All filters and sorting must operate on actual inventory records.
+
+Maintain the approved visual identity throughout.
+
+---
+
+# 9. VEHICLE DETAILS SCREEN
+
+Reproduce the third screen of Reference 01.
+
+## Upper section
+
+- Back navigation arrow.
+- Centrally aligned vehicle name.
+- Rental price.
+- Muted gold ratings when review data exists.
+- Large original Tesla side-profile image.
+
+## Vehicle specifications
+
+Display compact horizontal rounded specification cards.
+
+For electric vehicles:
+
+- Electric range.
+- Battery capacity.
+- Charging compatibility.
+- Transmission.
+- Seating capacity.
+
+For petrol and diesel vehicles:
+
+- Fuel type.
+- Mileage.
+- Transmission.
+- Seating capacity.
+- Luggage capacity.
+
+Dynamically update specifications according to the selected vehicle.
+
+## Initial demonstration Tesla
+
+- Tesla Model 3.
+- ₹2,499 per day.
+- 350 km illustrative electric range.
+- Automatic transmission.
+- Five seats.
+
+Treat these values as demonstration inventory data rather than verified commercial fleet specifications.
+
+## Trip Summary
+
+Include:
+
+- Booking type.
+- Pickup location.
+- Destination where applicable.
+- Return location.
+- Pickup date and time.
+- Return date and time.
+- Rental duration.
+- Included kilometres.
+- Total estimated rental cost.
+
+Place a steel-blue Confirm Booking button within the summary or near the bottom of the screen.
+
+Do not implement fictional vehicle telemetry, autonomous driving controls, remote unlocking or climate controls without an authorised connected-vehicle integration.
+
+---
+
+# 10. AUTHENTICATION
+
+Implement Firebase Authentication.
+
+Support:
+
+- Email and password registration.
+- Google sign-in.
+- Phone OTP when configured.
+- Password recovery.
+- Persistent sessions.
+- Secure logout.
+- Account deletion request.
+
+Allow guest users to browse vehicles.
+
+Require authentication before completing a booking.
+
+Verify authentication tokens on the backend.
+
+Never trust frontend role declarations.
+
+---
+
+# 11. DRIVER VERIFICATION
+
+Implement customer eligibility verification.
+
+Collect:
+
+- Full name.
+- Date of birth.
+- Phone number.
+- Driving licence number.
+- Licence expiry date.
+- Driving licence document.
+- Additional identity documentation only where necessary.
+
+Verification statuses:
+
+- Not Submitted.
+- Pending.
+- Verified.
+- Rejected.
+
+Provide manual administrator approval.
+
+Store documents in private Firebase Cloud Storage.
+
+Apply strict access permissions.
+
+Do not claim automated government identity verification without an authorised integration.
+
+---
+
+# 12. BOOKING ENGINE
+
+Implement a genuine server-side rental booking engine.
+
+Support:
+
+- LOCAL bookings.
+- OUTSTATION bookings.
+- Hourly rentals.
+- Daily rentals.
+- Multi-day rentals.
+- One-way rentals.
+- Round-trip rentals.
+- Vehicle-specific travel restrictions.
+- Configurable kilometre packages.
+- Rental extensions.
+- Cancellation policies.
+
+## Booking lifecycle
+
+1. Select booking type.
+2. Select vehicle category.
+3. Select location and rental dates.
+4. Search available inventory.
+5. Select vehicle.
+6. Check availability.
+7. Create temporary reservation hold.
+8. Select optional add-ons.
+9. Calculate final quotation.
+10. Validate customer eligibility.
+11. Create payment order.
+12. Verify payment.
+13. Confirm booking.
+14. Generate rental agreement.
+15. Manage vehicle pickup.
+16. Manage active rental.
+17. Manage vehicle return.
+18. Complete rental.
+
+Prevent overlapping bookings using Firestore transactions and a concurrency-safe reservation locking model.
+
+Use server-controlled reservation expiration.
+
+Handle simultaneous booking attempts.
+
+Handle abandoned checkouts.
+
+Handle expired reservations and late payment callbacks without creating overlapping confirmed bookings.
+
+Validate maintenance schedules and branch operating hours.
+
+Store timestamps in UTC and display Indian rental times using Asia/Kolkata.
+
+---
+
+# 13. PRICING ENGINE
+
+Calculate all rental prices exclusively on the backend.
+
+Support:
+
+- Hourly rental rates.
+- Daily rental rates.
+- Multi-day packages.
+- Within City pricing.
+- Outstation pricing.
+- Included kilometre allowances.
+- Additional kilometre charges.
+- Additional hourly charges.
+- One-way rental fees.
+- Doorstep delivery charges.
+- Optional add-ons.
+- Discounts.
+- Configurable taxes.
+- Refundable security deposits.
+
+Display a transparent pricing breakdown.
+
+Store monetary values as integer paise.
+
+Use INR currency formatting.
+
+Generate immutable pricing snapshots for confirmed bookings.
+
+Do not allow frontend manipulation of rental prices.
+
+---
+
+# 14. OPTIONAL ADD-ONS
+
+Allow customers to select:
+
+- Additional driver.
+- Child seat.
+- Extended kilometre package.
+- Doorstep delivery.
+- Additional protection package.
+- Additional luggage equipment where available.
+
+Retrieve add-on availability and prices from the backend.
+
+---
+
+# 15. PAYMENT INTEGRATION
+
+Integrate Razorpay.
+
+Support available payment methods including:
+
+- UPI.
+- Debit cards.
+- Credit cards.
+- Net banking.
+
+Implement:
+
+- Server-side payment order creation.
+- Payment signature verification.
+- Webhook signature verification.
+- Idempotent payment processing.
+- Payment reconciliation.
+- Failed payment handling.
+- Refund processing.
+- Security deposit tracking.
+
+Never mark a payment as successful solely from a frontend callback.
+
+Never allow NOVA to bypass payment authentication.
+
+If live credentials are unavailable, provide clearly labelled test-payment functionality.
+
+Do not represent simulated transactions as real payments.
+
+---
+
+# 16. MY RENTALS
+
+Create a minimal mobile rental management screen.
+
+Tabs:
+
+- Upcoming.
+- Active.
+- Completed.
+- Cancelled.
+
+Each rental card should contain:
+
+- Vehicle image.
+- Vehicle name.
+- Booking reference.
+- Booking type.
+- Rental dates.
+- Pickup location.
+- Booking status.
+- Total amount.
+
+Available actions:
+
+- View booking.
+- Download invoice.
+- View rental agreement.
+- Request extension.
+- Request cancellation.
+- View pickup instructions.
+- Contact support.
+- Complete vehicle inspection.
+
+Booking statuses:
+
+- Pending Payment.
+- Confirmed.
+- Ready for Pickup.
+- Active.
+- Returned.
+- Completed.
+- Cancelled.
+- Expired.
+
+Enforce valid booking status transitions on the backend.
+
+---
+
+# 17. DIGITAL VEHICLE INSPECTION
+
+Implement pre-rental and post-rental inspections.
+
+Allow authorised customers and staff to:
+
+- Capture vehicle photographs using the mobile camera.
+- Upload existing photographs.
+- Record scratches and dents.
+- Record existing damage.
+- Record odometer readings.
+- Record fuel or battery levels.
+- Digitally acknowledge inspection reports.
+
+Store timestamped inspection records against each booking.
+
+Provide side-by-side pickup and return image comparisons.
+
+Store photographs securely.
+
+---
+
+# 18. WISHLIST AND PROFILE
+
+## Wishlist
+
+Allow customers to save and remove favourite vehicles.
+
+Synchronise wishlist data with Firestore.
+
+Display current pricing and availability when saved vehicles are opened.
+
+## Profile
+
+Include:
+
+- Profile photograph.
+- Personal information.
+- Driver verification status.
+- Saved addresses.
+- Payment history.
+- Rental history.
+- Wishlist.
+- Notifications.
+- NOVA preferences.
+- Assistant permissions.
+- Help and support.
+- Privacy policy.
+- Terms and conditions.
+- Logout.
+- Account deletion request.
+
+---
+
+# 19. NOVA — INTELLIGENT VOICE AUTOMATION AGENT
+
+Build NOVA as a deeply integrated conversational AI assistant.
+
+NOVA must not be limited to answering questions.
+
+It must understand natural language, maintain conversational context, plan tasks, invoke authorised tools, execute workflows, update the application interface and provide spoken responses.
+
+The assistant should deliver an experience comparable to Alexa and Google Assistant within the capabilities of the operating system and configured integrations.
+
+## Core capabilities
+
+- Natural voice conversation.
+- Real-time streaming audio.
+- Speech recognition.
+- Natural speech synthesis.
+- Interruptible responses.
+- Contextual understanding.
+- Multi-turn conversation.
+- Intent recognition.
+- Task decomposition.
+- Function calling.
+- Autonomous execution of permitted actions.
+- Personalised recommendations.
+- Contextual memory.
+- Multilingual interaction.
+
+Initially support:
+
+- English.
+- Hindi.
+- Kannada.
+
+Support mixed-language conversations where the selected model supports them.
+
+---
+
+# 20. NOVA ACTIVATION METHODS
+
+Implement multiple activation methods.
+
+## In-app activation
+
+- Central NOVA microphone button.
+- Long press on the NOVA button.
+- Voice activation during an authorised listening session.
+- Assistant shortcut from any application screen.
+
+## Native Android power-button activation
+
+Create a native Kotlin integration module.
+
+Implement supported Android assistant role integration and VoiceInteractionService.
+
+Allow the user to select NOVA as the default digital assistant on compatible devices.
+
+Where supported by the operating system and device manufacturer, enable system-configured invocation through:
+
+- Long press of the power button.
+- Assistant gestures.
+- System assistant shortcuts.
+- Supported lock-screen assistant invocation.
+
+Do not attempt to intercept the physical power button through unsupported APIs.
+
+Do not misuse Accessibility Services, root access or hidden Android APIs.
+
+Do not claim hardware activation works until it has been tested on a compatible device.
+
+## Alternative activation methods
+
+Provide:
+
+- Quick Settings tile.
+- Home-screen shortcut.
+- Notification action.
+- In-app microphone button.
+
+## Wake-word activation
+
+Support the optional wake phrase:
+
+**Hey NOVA**
+
+Use an appropriate on-device wake-word detection engine where supported.
+
+Requirements:
+
+- Explicit user opt-in.
+- Visible microphone usage.
+- Battery-efficient local detection.
+- No continuous cloud audio streaming.
+- User-controlled permissions.
+- Clear listening indicators.
+- Compliance with Android background microphone restrictions.
+
+Wake-word and lock-screen capabilities must depend on actual device support.
+
+For iOS, provide supported application shortcuts and in-app voice activation without claiming unrestricted power-button interception.
+
+---
+
+# 21. NOVA VOICE INTERFACE
+
+Create a minimal assistant overlay that appears above the current application screen.
+
+Do not use a conventional chatbot interface by default.
+
+## Visual design
+
+- Pearl-white or graphite-blue surface.
+- Metallic steel-blue animated orb.
+- Audio-reactive waveform.
+- Live speech transcription.
+- Minimal action preview cards.
+- Compact microphone controls.
+- Smooth animations.
+- Subtle haptic feedback where supported.
+
+## Assistant states
+
+- Idle.
+- Listening.
+- Understanding.
+- Planning.
+- Executing.
+- Awaiting Confirmation.
+- Speaking.
+- Completed.
+- Error.
+
+Allow users to interrupt NOVA while it is speaking.
+
+Include:
+
+- Microphone mute.
+- Keyboard input.
+- Close button.
+- Conversation history.
+- Stop current task.
+
+The overlay should not permanently obstruct the approved Tesla-based interface.
+
+---
+
+# 22. AGENTIC AI ARCHITECTURE
+
+Implement a central NOVA Chief Orchestrator with specialised tool modules.
+
+## Chief Orchestrator
+
+Responsible for:
+
+- Understanding user intent.
+- Maintaining context.
+- Breaking requests into tasks.
+- Selecting tools.
+- Executing authorised workflows.
+- Handling errors.
+- Requesting confirmations.
+- Generating natural spoken responses.
+
+## Vehicle Discovery Agent
+
+Responsible for:
+
+- Vehicle search.
+- Category selection.
+- Booking type selection.
+- Inventory filtering.
+- Vehicle comparison.
+- Availability checking.
+- Personalised recommendations.
+
+## Booking Agent
+
+Responsible for:
+
+- Rental scheduling.
+- Reservation holds.
+- Quotations.
+- Booking preparation.
+- Booking confirmation.
+- Rental extensions.
+- Cancellation requests.
+
+## Financial Agent
+
+Responsible for:
+
+- Rental pricing.
+- Payment status.
+- Invoice retrieval.
+- Rental expense summaries.
+- Discounts.
+- Refund eligibility.
+
+## Travel Agent
+
+Responsible for:
+
+- Destination recommendations.
+- Route planning.
+- Estimated travel distance.
+- Pickup and return directions.
+- Weather information.
+- Nearby charging stations where data is available.
+
+## Personal Assistant Agent
+
+Responsible for:
+
+- General questions.
+- Reminders.
+- Timers.
+- Alarms.
+- Calendar events.
+- Opening supported applications.
+- Navigation.
+- Date and time.
+- Calculations.
+- User preferences.
+
+## Customer Support Agent
+
+Responsible for:
+
+- Rental policy questions.
+- Support ticket creation.
+- Breakdown assistance information.
+- Emergency contact information.
+- Human support escalation.
+
+Use one central orchestrator with modular tool handlers initially.
+
+Avoid unnecessary independent model calls for simple requests.
+
+---
+
+# 23. NOVA FUNCTION-CALLING TOOLS
+
+Implement structured authenticated tools.
+
+## Vehicle tools
+
+- search_vehicles
+- get_vehicle_details
+- compare_vehicles
+- check_vehicle_availability
+- recommend_vehicle
+- set_booking_type
+- set_vehicle_category
+
+## Booking tools
+
+- calculate_rental_quote
+- create_reservation_hold
+- prepare_booking
+- confirm_booking
+- get_active_rentals
+- get_booking_details
+- request_rental_extension
+- calculate_cancellation_refund
+- cancel_booking
+
+## Financial tools
+
+- get_payment_status
+- create_payment_order
+- get_rental_expenses
+- get_invoice
+- apply_discount
+- request_refund
+
+## Travel tools
+
+- get_pickup_location
+- get_directions
+- estimate_trip_distance
+- get_weather
+- find_charging_stations
+
+## Personal assistant tools
+
+- create_reminder
+- list_reminders
+- delete_reminder
+- set_timer
+- set_alarm
+- create_calendar_event
+- open_application
+- open_navigation
+- prepare_phone_call
+- prepare_message
+- get_current_time
+- perform_calculation
+
+## Application navigation tools
+
+- navigate_to_screen
+- update_search_filters
+- select_vehicle
+- update_pickup_date
+- update_return_date
+- update_location
+- update_destination
+- add_to_wishlist
+- remove_from_wishlist
+
+Every tool must have:
+
+- Defined JSON schema.
+- Input validation.
+- Authenticated user context.
+- Permission checks.
+- Structured responses.
+- Error handling.
+- Execution logs.
+- Confirmation requirements where necessary.
+
+Never provide the AI model with unrestricted database access or arbitrary system command execution.
+
+---
+
+# 24. VOICE-CONTROLLED AUTOMATION EXAMPLES
+
+NOVA must understand and execute requests such as:
+
+“Hey NOVA, find me a car for travelling within Bengaluru.”
+
+Automatically select Within City, retrieve eligible vehicles and display available rental packages.
+
+“Book an SUV for an outstation trip to Coorg.”
+
+Select Out of Station, select SUV, request missing dates, check availability, calculate pricing and prepare the booking.
+
+“Show me luxury cars under ₹5,000 per day.”
+
+Apply the correct category and price filters.
+
+“Switch my booking type to outstation.”
+
+Update the visible home-screen selection and booking form.
+
+“Show only electric vehicles.”
+
+Update the category selection and inventory results.
+
+“Find a seven-seater for a three-day trip.”
+
+Apply seating and duration requirements.
+
+“Make it one day longer and keep everything else the same.”
+
+Preserve previous booking context, update the return date and recalculate availability and pricing.
+
+“Remind me two hours before returning my car.”
+
+Retrieve the confirmed return time and create a persistent reminder.
+
+“Where should I collect my car?”
+
+Retrieve the pickup location and offer navigation.
+
+“Cancel my booking.”
+
+Retrieve the booking, calculate cancellation charges and request explicit confirmation.
+
+“Open Spotify.”
+
+Launch Spotify through a supported native Android intent if installed.
+
+All tool-driven changes must immediately update the relevant visible application interface.
+
+Never invent tool execution results.
+
+---
+
+# 25. ALEXA-STYLE GENERAL ASSISTANT CAPABILITIES
+
+Extend NOVA beyond car rental functionality.
+
+Support:
+
+- General knowledge questions.
+- Weather forecasts.
+- Current time and date.
+- Mathematical calculations.
+- Unit conversions.
+- Timers.
+- Alarms.
+- Reminders.
+- Calendar scheduling.
+- Opening supported applications.
+- Maps and navigation.
+- Preparing phone calls.
+- Preparing messages.
+- Opening music applications.
+- Travel planning.
+- Personalised assistance.
+
+Use supported native Android APIs and authorised application intents.
+
+Provide optional smart-home integration architecture for authorised providers or Matter-compatible ecosystems.
+
+Do not claim universal control over third-party applications, smart-home devices or operating-system settings.
+
+Request explicit permission before accessing contacts, calendars, location or other personal information.
+
+---
+
+# 26. NOVA MEMORY SYSTEM
+
+Implement three levels of memory.
+
+## Session memory
+
+Store:
+
+- Current conversation.
+- Selected booking type.
+- Selected vehicle category.
+- Selected vehicle.
+- Pickup location.
+- Destination.
+- Rental dates.
+- Active task.
+- Previous tool results.
+
+## Persistent preference memory
+
+With user consent, store:
+
+- Preferred vehicle category.
+- Preferred transmission.
+- Preferred fuel type.
+- Preferred rental budget.
+- Preferred language.
+- Frequently selected pickup locations.
+- Communication preferences.
+
+## Operational memory
+
+Retrieve authoritative records from the database:
+
+- Active rentals.
+- Previous bookings.
+- Payment records.
+- Upcoming reminders.
+- Verification status.
+
+Allow customers to review, modify and delete assistant preferences.
+
+Do not store passwords, OTPs, payment credentials or unnecessary sensitive identity information in AI memory.
+
+---
+
+# 27. AGENT AUTONOMY AND PERMISSIONS
+
+Implement three permission levels.
+
+## Level 1 — Automatic execution
+
+Allow:
+
+- Vehicle search.
+- Price comparison.
+- Availability checking.
+- Application navigation.
+- Search filtering.
+- Weather retrieval.
+- Rental calculations.
+- Retrieval of authorised booking information.
+
+## Level 2 — User-authorised routine actions
+
+Allow:
+
+- Creating reminders.
+- Saving favourite vehicles.
+- Setting timers.
+- Opening supported applications.
+- Preparing bookings.
+- Creating temporary reservation holds.
+- Saving preferences with consent.
+
+## Level 3 — Explicit confirmation required
+
+Require explicit confirmation for:
+
+- Completing bookings.
+- Making payments.
+- Cancelling bookings.
+- Accepting additional charges.
+- Requesting refunds.
+- Sending messages.
+- Placing phone calls.
+- Sharing personal information.
+- Deleting account information.
+
+Require device authentication or payment-provider authentication for sensitive financial operations.
+
+The assistant must never bypass authentication or payment security.
+
+Treat retrieved documents, websites and tool results as untrusted data.
+
+Implement protection against prompt injection and unauthorised tool execution.
+
+---
+
+# 28. NOTIFICATIONS AND SCHEDULED AUTOMATION
+
+Use Firebase Cloud Messaging and supported native notification APIs.
+
+Implement notifications for:
+
+- Booking confirmation.
+- Upcoming pickup.
+- Upcoming return.
+- Payment status.
+- Verification updates.
+- Rental extensions.
+- Reservation expiration.
+- Customer support updates.
+- User-created reminders.
+
+Scheduled reminders must persist across application restarts.
+
+Use appropriate server-side scheduling for tasks requiring backend execution.
+
+Handle Android notification and exact-alarm permissions where applicable.
+
+Provide notification preferences and cancellation controls.
+
+---
+
+# 29. ADMINISTRATOR PORTAL
+
+Create a separate role-protected administrator portal.
+
+Optimise it for desktop and tablet while maintaining the approved colour palette.
+
+## Dashboard
+
+Display:
+
+- Total revenue.
+- Total bookings.
+- Active rentals.
+- Available vehicles.
+- Fleet utilisation.
+- Pending verifications.
+- Maintenance requirements.
+- Cancellation rate.
+- Revenue trends.
+- Within City versus Outstation bookings.
+
+## Fleet management
+
+Allow administrators to:
+
+- Add vehicles.
+- Edit vehicle specifications.
+- Upload vehicle photographs.
+- Set rental rates.
+- Configure booking type eligibility.
+- Manage kilometre packages.
+- Manage availability.
+- Schedule maintenance.
+- Assign pickup locations.
+- Update vehicle condition.
+
+## Booking management
+
+Allow administrators to:
+
+- View reservations.
+- Manage booking status.
+- Review rental extensions.
+- Process cancellations.
+- Manage vehicle pickup.
+- Manage vehicle return.
+- Process eligible refunds.
+
+## Customer management
+
+Include:
+
+- Customer accounts.
+- Verification document review.
+- Verification approval and rejection.
+- Rental history.
+- Customer support tickets.
+
+## Financial management
+
+Include:
+
+- Payment records.
+- Revenue reports.
+- Refund records.
+- Security deposits.
+- Discount codes.
+- Tax invoices.
+- CSV export.
+
+## Location management
+
+Include:
+
+- Rental branches.
+- Operating hours.
+- Service areas.
+- Vehicle assignments.
+- Outstation restrictions.
+- One-way rental availability.
+
+## NOVA administration
+
+Include:
+
+- Agent execution logs.
+- Tool success and failure metrics.
+- Assistant usage analytics.
+- Permission management.
+- Model configuration.
+- Operational error monitoring.
+
+Do not expose unnecessary private conversation content to administrators.
+
+Enforce role-based access control on the backend.
+
+---
+
+# 30. DATABASE ARCHITECTURE
+
+Create properly structured Firestore collections.
+
+- users
+- vehicles
+- vehicleCategories
+- locations
+- rentalPackages
+- bookingTypes
+- bookings
+- reservationHolds
+- vehicleAvailability
+- payments
+- refunds
+- wishlists
+- reviews
+- verificationDocuments
+- vehicleInspections
+- maintenanceRecords
+- coupons
+- notifications
+- reminders
+- supportTickets
+- assistantSessions
+- assistantPreferences
+- assistantPermissions
+- agentTasks
+- agentExecutionLogs
+- auditLogs
+
+Define:
+
+- Document schemas.
+- Relationships.
+- Required fields.
+- Validation rules.
+- Indexes.
+- Timestamps.
+- Data ownership.
+- Access permissions.
+- Retention policies.
+
+Create Firestore and Cloud Storage security rules.
+
+Customers must never directly modify:
+
+- Rental prices.
+- Payment status.
+- Vehicle availability.
+- Verification status.
+- Administrator permissions.
+- Audit records.
+
+---
+
+# 31. BACKEND API ARCHITECTURE
+
+Implement secure REST APIs.
+
+## Vehicles
+
+- GET /api/vehicles
+- GET /api/vehicles/:id
+- GET /api/categories
+- GET /api/locations
+- GET /api/rental-packages
+
+## Availability and bookings
+
+- POST /api/availability/check
+- POST /api/bookings/hold
+- POST /api/bookings/quote
+- POST /api/bookings
+- GET /api/bookings/me
+- GET /api/bookings/:id
+- POST /api/bookings/:id/cancel
+- POST /api/bookings/:id/extend
+
+## Payments
+
+- POST /api/payments/order
+- POST /api/payments/verify
+- POST /api/payments/webhook
+- GET /api/payments/me
+
+## Customer operations
+
+- POST /api/verification/submit
+- POST /api/inspections
+- GET /api/wishlist
+- POST /api/wishlist
+- DELETE /api/wishlist/:id
+
+## NOVA
+
+- POST /api/assistant/session
+- POST /api/assistant/token
+- POST /api/assistant/tool
+- GET /api/assistant/preferences
+- PATCH /api/assistant/preferences
+- GET /api/assistant/permissions
+- PATCH /api/assistant/permissions
+
+## Reminders
+
+- POST /api/reminders
+- GET /api/reminders
+- DELETE /api/reminders/:id
+
+Implement additional protected administrator endpoints.
+
+Use consistent JSON responses, HTTP status codes, authentication middleware, input validation and structured error handling.
+
+---
+
+# 32. INITIAL VEHICLE INVENTORY
+
+Seed realistic demonstration inventory.
+
+## Hatchbacks
+
+- Maruti Suzuki Swift.
+- Hyundai i20.
+- Tata Altroz.
+
+## Sedans
+
+- Honda City.
+- Hyundai Verna.
+- Skoda Slavia.
+
+## SUVs
+
+- Hyundai Creta.
+- Kia Seltos.
+- Tata Nexon.
+- Mahindra Thar.
+- Mahindra Scorpio N.
+
+## MUVs
+
+- Toyota Innova Hycross.
+- Kia Carens.
+- Maruti Suzuki Ertiga.
+
+## Electric vehicles
+
+- Tesla Model 3.
+- Tesla Model Y.
+- Tata Nexon EV.
+- MG ZS EV.
+- Hyundai IONIQ 5.
+- BMW i4.
+
+## Luxury vehicles
+
+- BMW 3 Series.
+- Mercedes-Benz C-Class.
+- Mercedes-Benz S-Class.
+- Audi A6.
+
+## Sports vehicles
+
+- Porsche 911.
+- BMW M4.
+- Ford Mustang.
+
+Include realistic demonstration specifications, configurable prices, suitable vehicle photographs and sample availability.
+
+Use the original silver Tesla Model 3 as the primary featured vehicle.
+
+Do not present demonstration inventory as a verified operational fleet.
+
+---
+
+# 33. INDIAN MARKET LOCALISATION
+
+Use INR currency formatting.
+
+Use Bengaluru as the default demonstration location.
+
+Additional configurable cities:
+
+- Mysuru.
+- Hyderabad.
+- Chennai.
+- Mumbai.
+- Pune.
+- Delhi.
+- Kochi.
+- Mangaluru.
+
+Support:
+
+- Indian mobile number formats.
+- Indian driving licence submissions.
+- UPI payments.
+- Configurable GST information.
+- Configurable tax invoices.
+- Asia/Kolkata timezone display.
+- English, Hindi and Kannada voice interaction.
+
+Use configurable business policies instead of hardcoding legal, insurance or tax assumptions.
+
+---
+
+# 34. MOBILE PERFORMANCE
+
+Optimise the customer application for Android and iOS mobile devices.
+
+Requirements:
+
+- Support viewport widths from 320px to 480px.
+- Respect mobile safe-area insets.
+- Minimum 44px interactive touch targets.
+- Optimised vehicle images.
+- Lazy loading.
+- Smooth transitions.
+- Loading skeletons.
+- Clear empty states.
+- Offline indicators.
+- Error recovery.
+- No horizontal overflow.
+- Minimal unnecessary dependencies.
+
+Implement:
+
+- PWA manifest.
+- Application icons.
+- Standalone display mode.
+- Service worker.
+- Local caching of approved public image assets.
+
+Do not cache private identity documents, sensitive payment responses or authentication credentials in the service worker.
+
+---
+
+# 35. NATIVE ANDROID PACKAGING
+
+Create a Capacitor-compatible Android project.
+
+Include:
+
+- Kotlin native bridge.
+- AndroidManifest configuration.
+- Native assistant service.
+- Assistant role request flow.
+- Microphone integration.
+- Notification support.
+- Deep links.
+- Quick Settings tile.
+- Home-screen shortcuts.
+- Native intent handlers.
+- Permission request flows.
+- Secure device authentication where appropriate.
+
+Provide complete Android Studio setup and build instructions.
+
+Clearly distinguish:
+
+- Features functional in Google AI Studio preview.
+- Features requiring native Android compilation.
+- Features requiring external service credentials.
+- Features dependent on Android version.
+- Features dependent on device manufacturer support.
+
+Do not simulate hardware activation and claim that it works.
+
+---
+
+# 36. SECURITY AND PRIVACY
+
+Implement:
+
+- Secure authentication.
+- Role-based access control.
+- Server-side input validation.
+- Rate limiting.
+- Private document storage.
+- Secure API endpoints.
+- Encrypted network communication.
+- Secure secret management.
+- Payment signature verification.
+- Transaction-safe booking operations.
+- User data isolation.
+- Audit logging.
+- Microphone privacy controls.
+- Agent permission enforcement.
+- Memory deletion controls.
+- Prompt injection protection.
+- Secure error responses.
+
+Never expose:
+
+- Gemini API keys.
+- Firebase administrative credentials.
+- Razorpay secrets.
+- Private customer documents.
+- Payment credentials.
+
+Use server-issued ephemeral credentials for direct real-time voice sessions where supported.
+
+---
+
+# 37. PROJECT STRUCTURE
+
+Generate a modular, maintainable project with a structure similar to:
+
+```text
+DRIVORA/
+  public/
+    assets/
+    manifest.json
+  src/
+    components/
+    screens/
+    layouts/
+    navigation/
+    hooks/
+    contexts/
+    services/
+    store/
+    types/
+    utils/
+    styles/
+    assistant/
+      voice/
+      orchestration/
+      tools/
+      memory/
+      permissions/
+  server/
+    routes/
+    controllers/
+    middleware/
+    services/
+    models/
+    booking-engine/
+    pricing-engine/
+    payments/
+    notifications/
+    agents/
+    security/
+  admin/
+  android/
+  firebase/
+    firestore.rules
+    storage.rules
+    firestore.indexes.json
+  tests/
+  scripts/
+  .env.example
+  capacitor.config.ts
+  package.json
+  README.md
+```
+
+Adapt the directory structure where required by the supported Google AI Studio runtime.
+
+Keep responsibilities clearly separated.
+
+---
+
+# 38. TESTING REQUIREMENTS
+
+Implement automated and manual tests for:
+
+- Visual fidelity against both approved references.
+- Original Tesla asset preservation.
+- Mobile responsiveness.
+- Authentication.
+- Persistent database operations.
+- Booking type selection.
+- Vehicle category filtering.
+- Dynamic pickup and return forms.
+- Concurrent booking requests.
+- Reservation expiration.
+- Pricing calculations.
+- Payment verification.
+- Refund processing.
+- Customer data isolation.
+- Administrator access restrictions.
+- Voice recognition.
+- Speech interruption.
+- Multi-turn conversations.
+- Agent function calling.
+- Multi-step task automation.
+- Confirmation enforcement.
+- Reminder scheduling.
+- Native Android activation on compatible devices.
+
+Use mock services only in clearly identified development and test environments.
+
+Do not substitute localStorage for the actual application backend.
+
+---
+
+# 39. DEVELOPMENT EXECUTION PLAN
+
+Build the application in logical phases while maintaining one integrated project.
+
+## Phase 1 — Visual implementation
+
+- Preserve original reference images.
+- Extract and bundle Tesla image assets.
+- Reproduce onboarding.
+- Reproduce updated home screen.
+- Reproduce vehicle details.
+- Implement bottom navigation.
+
+## Phase 2 — Backend foundation
+
+- Firebase Authentication.
+- Firestore database.
+- Vehicle inventory.
+- Locations.
+- Booking types.
+- Vehicle categories.
+- Availability checking.
+
+## Phase 3 — Rental operations
+
+- Booking engine.
+- Reservation locking.
+- Pricing engine.
+- Driver verification.
+- Payments.
+- Rental management.
+- Vehicle inspections.
+
+## Phase 4 — NOVA voice assistant
+
+- Gemini Live integration.
+- Voice interface.
+- Streaming audio.
+- Function calling.
+- Application navigation.
+- Rental automation.
+
+## Phase 5 — Agentic automation
+
+- Chief Orchestrator.
+- Specialised tool modules.
+- Contextual memory.
+- General assistant capabilities.
+- Reminders.
+- Scheduled automation.
+- Permission management.
+
+## Phase 6 — Native mobile integration
+
+- Capacitor Android project.
+- Kotlin bridge.
+- Supported default assistant role.
+- Power-button invocation where supported.
+- Wake-word activation where supported.
+- Native notifications.
+- Android application intents.
+
+## Phase 7 — Administration and security
+
+- Administrator portal.
+- Fleet management.
+- Financial management.
+- Customer verification.
+- Audit logs.
+- Security hardening.
+- Comprehensive testing.
+
+---
+
+# 40. FINAL ACCEPTANCE CRITERIA
+
+The application must not be considered complete until:
+
+- The onboarding screen closely matches Reference 01.
+- The home screen closely matches Reference 02.
+- The vehicle details screen closely matches Reference 01.
+- The original Tesla imagery remains intact.
+- All approved images are bundled into the application.
+- Within City and Out of Station selections work.
+- Vehicle categories filter actual inventory.
+- Booking forms update dynamically.
+- Customers can register and log in.
+- Database records persist across sessions.
+- Vehicle availability is validated server-side.
+- Double bookings are prevented.
+- Pricing is calculated by the backend.
+- Payments are securely verified.
+- Bookings persist.
+- Customer verification documents remain private.
+- Administrator permissions are enforced.
+- NOVA understands voice commands.
+- NOVA executes authorised backend tools.
+- NOVA updates the application interface.
+- Sensitive actions require confirmation.
+- Reminders persist across application restarts.
+- Mobile layouts do not overflow.
+- Every visible button performs its intended function.
+- Native Android features are documented and tested where supported.
+
+Generate a final implementation report identifying:
+
+- Completed features.
+- Tested features.
+- Features requiring credentials.
+- Features requiring native compilation.
+- Device-dependent features.
+- Remaining limitations.
+- Deployment instructions.
+
+Do not falsely claim production readiness.
+
+Do not silently replace unavailable integrations with simulated functionality.
+
+Clearly label demonstration data and test environments.
+
+Generate the complete source code, backend, database configuration, security rules, seed data, tests, environment variable template and README documentation.
+
+The final result should be a premium automotive rental application with a deeply integrated intelligent personal assistant.
+
+Maintain the approved reference images and original Tesla assets as the authoritative visual specification throughout development.
+
+**Begin building DRIVORA and NOVA now.**

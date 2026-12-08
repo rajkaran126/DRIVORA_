@@ -1,0 +1,353 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Drivora customer profile, driver verification details, and NOVA preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Customer display name used in personalized greeting."
+        },
+        "email": {
+          "type": "string",
+          "description": "Customer email address."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer mobile number."
+        },
+        "defaultCity": {
+          "type": "string",
+          "description": "Default pickup city (e.g., Bengaluru)."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["English", "Hindi", "Kannada"],
+          "description": "Preferred NOVA voice language."
+        },
+        "preferredCategory": {
+          "type": "string",
+          "description": "Preferred vehicle category."
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["NOT_SUBMITTED", "PENDING", "VERIFIED", "REJECTED"],
+          "description": "Driver eligibility verification status."
+        },
+        "licenseNumber": {
+          "type": "string",
+          "description": "Submitted driving license number."
+        },
+        "licenseExpiry": {
+          "type": "string",
+          "description": "Submitted driving license expiry date."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether the customer has completed initial onboarding."
+        },
+        "novaVoiceReplies": {
+          "type": "boolean",
+          "description": "Whether NOVA speaks replies aloud using TTS."
+        },
+        "novaAutoNavigate": {
+          "type": "boolean",
+          "description": "Whether NOVA can automatically update screens and filters."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "defaultCity",
+        "preferredLanguage",
+        "verificationStatus",
+        "onboardingCompleted",
+        "novaVoiceReplies",
+        "novaAutoNavigate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Self-drive car rental booking with pricing snapshot, lifecycle status, and inspection report.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "bookingRef": {
+          "type": "string",
+          "description": "Human-readable booking reference."
+        },
+        "vehicleId": {
+          "type": "string",
+          "description": "Identifier of the booked vehicle."
+        },
+        "vehicleName": {
+          "type": "string",
+          "description": "Display name of the booked vehicle."
+        },
+        "vehicleBrand": {
+          "type": "string",
+          "description": "Brand of the booked vehicle."
+        },
+        "vehicleCategory": {
+          "type": "string",
+          "description": "Category of the booked vehicle."
+        },
+        "bookingType": {
+          "type": "string",
+          "enum": ["WITHIN_CITY", "OUT_OF_STATION"],
+          "description": "Rental booking mode."
+        },
+        "packageType": {
+          "type": "string",
+          "enum": ["HOURLY", "DAILY", "MULTI_DAY"],
+          "description": "Pricing package type."
+        },
+        "tripMode": {
+          "type": "string",
+          "enum": ["ROUND_TRIP", "ONE_WAY"],
+          "description": "Round trip or one way mode."
+        },
+        "pickupLocation": {
+          "type": "string",
+          "description": "Pickup city or hub."
+        },
+        "returnLocation": {
+          "type": "string",
+          "description": "Return city or hub."
+        },
+        "destinationCity": {
+          "type": "string",
+          "description": "Outstation destination city."
+        },
+        "pickupDateLabel": {
+          "type": "string",
+          "description": "Formatted pickup date and time in IST."
+        },
+        "returnDateLabel": {
+          "type": "string",
+          "description": "Formatted return date and time in IST."
+        },
+        "durationHours": {
+          "type": "integer",
+          "description": "Total rental duration in hours."
+        },
+        "includedKm": {
+          "type": "integer",
+          "description": "Kilometer allowance included in the package."
+        },
+        "baseFarePaise": {
+          "type": "integer",
+          "description": "Base rental fare in paise."
+        },
+        "addonsPaise": {
+          "type": "integer",
+          "description": "Selected add-ons total in paise."
+        },
+        "taxPaise": {
+          "type": "integer",
+          "description": "GST amount in paise."
+        },
+        "depositPaise": {
+          "type": "integer",
+          "description": "Refundable security deposit in paise."
+        },
+        "totalPaise": {
+          "type": "integer",
+          "description": "Total payable amount in paise."
+        },
+        "addonsSummary": {
+          "type": "string",
+          "description": "Comma-separated summary of chosen add-ons."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Test payment method identifier."
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["PENDING", "PAID_TEST", "REFUNDED"],
+          "description": "Payment verification status."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["CONFIRMED", "ACTIVE", "COMPLETED", "CANCELLED"],
+          "description": "Rental lifecycle status."
+        },
+        "inspectionCompleted": {
+          "type": "boolean",
+          "description": "Whether digital vehicle inspection was submitted."
+        },
+        "inspectionNotes": {
+          "type": "string",
+          "description": "Recorded condition, scratch, or dent notes."
+        },
+        "odometerReading": {
+          "type": "integer",
+          "description": "Recorded odometer reading in km."
+        },
+        "fuelOrBatteryPct": {
+          "type": "integer",
+          "description": "Recorded fuel or battery percentage (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "bookingRef",
+        "vehicleId",
+        "vehicleName",
+        "vehicleBrand",
+        "vehicleCategory",
+        "bookingType",
+        "packageType",
+        "tripMode",
+        "pickupLocation",
+        "returnLocation",
+        "pickupDateLabel",
+        "returnDateLabel",
+        "durationHours",
+        "includedKm",
+        "baseFarePaise",
+        "addonsPaise",
+        "taxPaise",
+        "depositPaise",
+        "totalPaise",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "inspectionCompleted",
+        "odometerReading",
+        "fuelOrBatteryPct",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved favourite vehicle in customer wishlist.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "vehicleId": {
+          "type": "string",
+          "description": "Vehicle catalog ID."
+        },
+        "vehicleName": {
+          "type": "string",
+          "description": "Vehicle display name."
+        },
+        "dailyRatePaise": {
+          "type": "integer",
+          "description": "Daily rental rate snapshot in paise."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "vehicleId",
+        "vehicleName",
+        "dailyRatePaise",
+        "createdAt"
+      ]
+    },
+    "Reminder": {
+      "title": "Reminder",
+      "description": "Persistent user or NOVA-created reminder.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Reminder title."
+        },
+        "scheduledLabel": {
+          "type": "string",
+          "description": "Scheduled time description."
+        },
+        "relatedBookingId": {
+          "type": "string",
+          "description": "Optional associated booking ID."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the reminder is completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "scheduledLabel",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated customer profile, verification details, and NOVA preferences."
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer car rental bookings, pricing snapshots, and inspection reports."
+    },
+    "/users/{userId}/wishlist/{vehicleId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer saved favourite vehicles."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/Reminder" },
+      "description": "Persistent NOVA and rental reminders."
+    }
+  }
+}

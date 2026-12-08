@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-drivora-f435f390-9b9b-4a11-8150-3807f97bf995</string>
+    <string name="recaptcha_site_key" translatable="false">6LebDkIuAAAAAK9I0cPbopbAIv1qRu1bsZ4R_sEK</string>
+</resources>
